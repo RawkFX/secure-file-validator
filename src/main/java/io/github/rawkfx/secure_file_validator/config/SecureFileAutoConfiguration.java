@@ -14,4 +14,9 @@ import org.springframework.context.annotation.Import;
 @EnableConfigurationProperties(SecureFileValidatorProperties.class)
 @Import({TikaAutoConfiguration.class, SecureFileExceptionHandler.class})
 public class SecureFileAutoConfiguration {
+    /**
+     * Default constructor.
+     */
+    public SecureFileAutoConfiguration() {
+    }
 }

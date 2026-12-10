@@ -5,6 +5,8 @@ package io.github.rawkfx.secure_file_validator.exception;
  */
 public class SecureFileValidationException extends RuntimeException {
     /**
+     * Constructs a new exception with the specified message.
+     *
      * @param message the exception message.
      */
     public SecureFileValidationException(String message) {

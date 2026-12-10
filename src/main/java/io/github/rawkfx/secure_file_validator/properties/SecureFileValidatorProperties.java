@@ -11,6 +11,14 @@ public class SecureFileValidatorProperties {
     private Messages messages = new Messages();
 
     /**
+     * Default constructor.
+     */
+    public SecureFileValidatorProperties() {
+    }
+
+    /**
+     * Returns the messages configuration.
+     *
      * @return the messages configuration.
      */
     public Messages getMessages() {
@@ -18,6 +26,8 @@ public class SecureFileValidatorProperties {
     }
 
     /**
+     * Sets the messages configuration.
+     *
      * @param messages the messages configuration to set.
      */
     public void setMessages(Messages messages) {
@@ -28,6 +38,12 @@ public class SecureFileValidatorProperties {
      * Holds the customizable validation messages.
      */
     public static class Messages {
+        /**
+         * Default constructor.
+         */
+        public Messages() {
+        }
+
         private String required = "File '{filename}' is required.";
         private String unsafeFilenameMessage = "File name '{filename}' contains unsafe characters.";
         private String empty = "File '{filename}' must not be empty.";
@@ -36,6 +52,8 @@ public class SecureFileValidatorProperties {
         private String invalidExtension = "File '{filename}' extension is not allowed.";
 
         /**
+         * Returns the required file message.
+         *
          * @return the required file message.
          */
         public String getRequired() {
@@ -43,6 +61,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Sets the required file message.
+         *
          * @param required the required file message.
          */
         public void setRequired(String required) {
@@ -50,6 +70,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Returns the unsafe filename message.
+         *
          * @return the unsafe filename message.
          */
         public String getUnsafeFilenameMessage() {
@@ -57,6 +79,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Sets the unsafe filename message.
+         *
          * @param unsafeFilenameMessage the unsafe filename message.
          */
         public void setUnsafeFilenameMessage(String unsafeFilenameMessage) {
@@ -64,6 +88,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Returns the empty file message.
+         *
          * @return the empty file message.
          */
         public String getEmpty() {
@@ -71,6 +97,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Sets the empty file message.
+         *
          * @param empty the empty file message.
          */
         public void setEmpty(String empty) {
@@ -78,6 +106,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Returns the too large file message.
+         *
          * @return the too large file message.
          */
         public String getTooLarge() {
@@ -85,6 +115,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Sets the too large file message.
+         *
          * @param tooLarge the too large file message.
          */
         public void setTooLarge(String tooLarge) {
@@ -92,6 +124,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Returns the invalid MIME type message.
+         *
          * @return the invalid MIME type message.
          */
         public String getInvalidMimeType() {
@@ -99,6 +133,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Sets the invalid MIME type message.
+         *
          * @param invalidMimeType the invalid MIME type message.
          */
         public void setInvalidMimeType(String invalidMimeType) {
@@ -106,6 +142,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Returns the invalid extension message.
+         *
          * @return the invalid extension message.
          */
         public String getInvalidExtension() {
@@ -113,6 +151,8 @@ public class SecureFileValidatorProperties {
         }
 
         /**
+         * Sets the invalid extension message.
+         *
          * @param invalidExtension the invalid extension message.
          */
         public void setInvalidExtension(String invalidExtension) {
