@@ -14,6 +14,10 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Global exception handler for secure file validation errors.
+ * Unwraps ValidationException and returns a BAD_REQUEST error response.
+ */
 @RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class SecureFileExceptionHandler {
@@ -40,6 +44,13 @@ public class SecureFileExceptionHandler {
         return this.buildErrorResponse(ex.getMessage(), request.getRequestURI());
     }
 
+    /**
+     * Builds the error response body with status, message, timestamp and path.
+     *
+     * @param message the error message.
+     * @param path    the request URI.
+     * @return the error response entity.
+     */
     private ResponseEntity<Object> buildErrorResponse(String message, String path) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", Instant.now().toString());
