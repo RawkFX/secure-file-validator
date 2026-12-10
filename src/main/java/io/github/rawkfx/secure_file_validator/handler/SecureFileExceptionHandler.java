@@ -21,10 +21,19 @@ import java.util.Map;
 @RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class SecureFileExceptionHandler {
+    /**
+     * Default constructor.
+     */
+    public SecureFileExceptionHandler() {
+    }
 
     /**
      * Hibernate Validator wraps RuntimeExceptions thrown in ConstraintValidators
      * inside a generic ValidationException. We unwrap it here.
+     *
+     * @param exception the validation exception to handle.
+     * @param request   the current HTTP request.
+     * @return the error response entity.
      */
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<Object> handleValidationException(ValidationException exception, HttpServletRequest request) {
@@ -38,6 +47,10 @@ public class SecureFileExceptionHandler {
 
     /**
      * Fallback in case it's thrown outside of the standard Bean Validation lifecycle.
+     *
+     * @param ex      the secure file validation exception.
+     * @param request the current HTTP request.
+     * @return the error response entity.
      */
     @ExceptionHandler(SecureFileValidationException.class)
     public ResponseEntity<Object> handleSecureFileException(SecureFileValidationException ex, HttpServletRequest request) {

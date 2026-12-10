@@ -11,6 +11,14 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class TikaAutoConfiguration {
     /**
+     * Default constructor.
+     */
+    public TikaAutoConfiguration() {
+    }
+
+    /**
+     * Creates a new Tika instance used for MIME type detection.
+     *
      * @return a new Tika instance used for MIME type detection.
      */
     @Bean

@@ -61,7 +61,7 @@ public class SecureFileValidator implements ConstraintValidator<SecureFile, Mult
      * Validates the uploaded file against size, MIME type, and extension rules.
      *
      * @param file  the file to validate.
-     * @param context the constraint validator context.
+     * @param constraintValidatorContext the constraint validator context.
      * @return true if the file is valid, false otherwise.
      */
     @Override
