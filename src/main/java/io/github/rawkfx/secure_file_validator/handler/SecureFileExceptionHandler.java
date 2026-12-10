@@ -14,12 +14,20 @@ import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Global exception handler for secure file validation errors.
+ * Unwraps ValidationException and returns a BAD_REQUEST error response.
+ */
 @RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public class SecureFileExceptionHandler {
     /**
      * Hibernate Validator wraps RuntimeExceptions thrown in ConstraintValidators
      * inside a generic ValidationException. We unwrap it here.
+     *
+     * @param exception the validation exception to handle.
+     * @param request   the current HTTP request.
+     * @return the error response entity.
      */
     @ExceptionHandler(ValidationException.class)
     public ResponseEntity<Object> handleValidationException(ValidationException exception, HttpServletRequest request) {
@@ -35,12 +43,23 @@ public class SecureFileExceptionHandler {
 
     /**
      * Fallback in case it's thrown outside of the standard Bean Validation lifecycle.
+     *
+     * @param exception the secure file validation exception.
+     * @param request   the current HTTP request.
+     * @return the error response entity.
      */
     @ExceptionHandler(SecureFileValidationException.class)
     public ResponseEntity<Object> handleSecureFileException(SecureFileValidationException exception, HttpServletRequest request) {
         return this.buildErrorResponse(exception.getMessage(), request.getRequestURI());
     }
 
+    /**
+     * Builds the error response body with status, message, timestamp and path.
+     *
+     * @param message the error message.
+     * @param path    the request URI.
+     * @return the error response entity.
+     */
     private ResponseEntity<Object> buildErrorResponse(String message, String path) {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("timestamp", Instant.now().toString());
